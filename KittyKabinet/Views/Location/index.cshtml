@@ -1,0 +1,24 @@
+@model IEnumerable<KabinetLocation>
+
+<h2>Kabinet Locations</h2>
+<table class="table">
+    <tr>
+        <th>Kabinet Number</th>
+        <th>Location</th>
+        <th>Dry Food</th>
+        <th>Canned Food</th>
+        <th>Treats</th>
+    </tr>
+
+    @foreach (var location in @Model)
+    {
+        <tr>
+            <td><a href="/Location/ViewLocation/@location.KabinetNumber">@location.KabinetNumber</a></td>
+            <td>@location.kabinetlocation</td>
+            <td>@location.DryFood</td>
+            <td>@location.CannedFood</td>
+            <td>@location.Treats</td>
+        </tr>
+    }
+
+</table>
