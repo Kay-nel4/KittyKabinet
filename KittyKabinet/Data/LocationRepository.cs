@@ -22,6 +22,9 @@ public class LocationRepository : ILocationRepository
         return _connection.QuerySingle<KabinetLocation>("SELECT * FROM catfood WHERE KabinetNumber = @id;", new {id});
     }
 
-
-
+    public void UpdateLocation(KabinetLocation location)
+    {
+        _connection.Execute("UPDATE catfood SET Dryfood = @dryfood, CannedFood = @cans, Treats = @treats WHERE KabinetNumber = @id;",
+            new {dryfood = location.DryFood, cans =  location.CannedFood, treats = location.Treats, id = location.KabinetNumber});
+    }
 }
